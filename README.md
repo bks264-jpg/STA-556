@@ -13,6 +13,14 @@ Week 1 demonstrates:
 - Git version control
 - GitHub synchronization
 
+## Week 8 report
+
+To render the report:
+
+```bash
+quarto render reports/week08_report.qmd
+```
+
 
 ## Part 17 - Final Reflection
 

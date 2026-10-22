@@ -1,0 +1,102 @@
+---
+title: "STA 556 Week 8 Reproducible Report"
+author: "Your Name"
+format: html
+jupyter: python3
+---
+
+
+# Introduction
+
+This report demonstrates a reproducible statistical
+workflow using Python and Quarto.
+
+
+# Add setup code
+
+```{python}
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from src.week08_analysis import summarize_groups
+```
+
+
+# Load the data
+
+```{python}
+df = pd.read_csv(
+    "data/processed/week08_data.csv"
+)
+
+df.head()
+```
+
+
+# Add a data-validation block
+
+```{python}
+assert len(df) == 100
+assert df["id"].is_unique
+assert df["score"].notna().all()
+```
+
+
+# Generate a summary table
+
+```{python}
+summary = summarize_groups(df)
+summary
+```
+
+## Descriptive statistics
+
+The table above summarizes assessment scores by group. 
+
+# Generate a dynamic value
+
+overall_mean = df["score"].mean()
+
+
+# Create a figure in the report
+
+```{python}
+fig, ax = plt.subplots(
+    figsize=(7, 5)
+)
+
+ax.hist(
+    df["score"],
+    bins=15
+)
+
+ax.set(
+    title="Distribution of assessment scores",
+    xlabel="Assessment score",
+    ylabel="Frequency"
+)
+
+plt.show()
+```
+
+
+# Add a figure caption
+
+```{python}
+#| label: fig-score-distribution
+#| fig-cap: "Distribution of assessment scores."
+
+fig, ax = plt.subplots()
+
+ax.hist(
+    df["score"],
+    bins=15
+)
+
+ax.set(
+    xlabel="Assessment score",
+    ylabel="Frequency"
+)
+
+plt.show()
+```
