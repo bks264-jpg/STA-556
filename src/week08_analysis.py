@@ -1,8 +1,10 @@
 import pandas as pd
 
+
 def summarize_groups(
     data: pd.DataFrame
 ) -> pd.DataFrame:
+    """Summarize score statistics by group."""
     return (
         data.groupby(
             "group"
